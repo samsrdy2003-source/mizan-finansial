@@ -3,245 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mizan Finansial — Kurikulum Keuangan Terbuka</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #0f766e;
-      --primary-light: #ccfbf1;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 40px;
-    }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 24px 16px;
-      text-align: center;
-    }
-    header h1 { font-size: 1.5rem; margin-bottom: 6px; }
-    header p { font-size: 0.9rem; opacity: 0.9; }
-    .container { max-width: 720px; margin: 0 auto; padding: 16px; }
-    .progress-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      transition: width 0.3s ease;
-    }
-    .module-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 14px;
-      overflow: hidden;
-    }
-    .module-header {
-      padding: 16px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .module-title { font-weight: 700; font-size: 1rem; }
-    .module-badge {
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 600;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-    .module-body {
-      display: none;
-      padding: 0 16px 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    .module-body.open { display: block; padding-top: 14px; }
-    .module-body ul { margin: 10px 0 14px 20px; }
-    .module-body li { margin-bottom: 6px; }
-    .btn-done {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--primary);
-      background: #fff;
-      color: var(--primary);
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-done.completed {
-      background: var(--primary);
-      color: #fff;
-    }
-  </style>
+  <title>Mizan Finansial — Kurikulum & Lab Analisis Keuangan</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <h1>Mizan Finansial</h1>
-    <p>Kurikulum Literasi &amp; Analisis Keuangan dari Nol</p>
+    <p>Kurikulum Terbuka, Lab Analisis Saham &amp; Simulator Keuangan</p>
   </header>
 
+  <nav class="nav-tabs">
+    <button class="nav-btn active" onclick="switchTab('kurikulum', this)">📚 Kurikulum</button>
+    <button class="nav-btn" onclick="switchTab('lab', this)">🔬 Lab Saham</button>
+    <button class="nav-btn" onclick="switchTab('simulasi', this)">📈 Simulator</button>
+    <button class="nav-btn" onclick="switchTab('kamus', this)">📖 Kamus</button>
+  </nav>
+
   <main class="container">
-    <section class="progress-box">
-      <div class="progress-header">
-        <span>Progres Belajar Anda</span>
-        <span id="progress-text">0% (0/5 Modul)</span>
+    <section id="tab-kurikulum" class="tab-panel active">
+      <div class="card">
+        <div class="progress-header">
+          <span>Progres Penguasaan Materi</span>
+          <span id="progress-text">0% (0/5 Modul)</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill"></div>
+      <div id="curriculum-list"></div>
+    </section>
+
+    <section id="tab-lab" class="tab-panel">
+      <div class="card">
+        <h2>Lab Bedah Fundamental &amp; Cek Syariah</h2>
+        <p class="desc">Masukkan angka laporan keuangan emiten untuk mengecek valuasi harga wajar, profitabilitas, dan batas utang syariah (maks. 45%).</p>
+        <div id="lab-form-area"></div>
+        <div class="result-box" id="lab-result"></div>
       </div>
     </section>
 
-    <div id="curriculum-list"></div>
+    <section id="tab-simulasi" class="tab-panel">
+      <div class="card">
+        <h2>Simulator Dana Darurat &amp; Pertumbuhan Aset</h2>
+        <p class="desc">Hitung batas aman dana darurat serta proyeksi investasi rutin (DCA) setelah dikurangi dampak inflasi tahunan.</p>
+        <div id="sim-form-area"></div>
+        <div class="result-box" id="sim-result"></div>
+      </div>
+    </section>
+
+    <section id="tab-kamus" class="tab-panel">
+      <div class="card">
+        <h2>Kamus Cerdas Finansial &amp; Pasar Modal</h2>
+        <p class="desc">Cari istilah saham, makroekonomi, atau akad syariah secara cepat.</p>
+        <div id="dict-search-area"></div>
+        <div id="dict-list"></div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    const modules = [
-      {
-        id: "mod1",
-        tag: "Modul 1 • Fondasi",
-        title: "Pola Pikir & Arus Kas Pribadi",
-        summary: "Memahami perbedaan aset produktif vs liabilitas, dana darurat, dan manajemen arus kas sebelum mulai berinvestasi.",
-        points: [
-          "Menghitung rasio tabungan dan dana darurat ideal",
-          "Mengenali jebakan utang konsumtif vs utang produktif",
-          "Prinsip dasar keadilan dan keberkahan harta (Mizan)"
-        ]
-      },
-      {
-        id: "mod2",
-        tag: "Modul 2 • Makroekonomi",
-        title: "Siklus Ekonomi, Inflasi & Suku Bunga",
-        summary: "Cara membaca arah kebijakan bank sentral (BI Rate & The Fed) serta dampaknya terhadap daya beli dan harga aset.",
-        points: [
-          "Hubungan inflasi dengan nilai riil uang tunai",
-          "Dampak kenaikan atau penurunan suku bunga ke pasar modal",
-          "Memahami arus dana institusional (Smart Money)"
-        ]
-      },
-      {
-        id: "mod3",
-        tag: "Modul 3 • Instrumen & Syariah",
-        title: "Peta Instrumen Investasi: Konvensional vs Syariah",
-        summary: "Membandingkan karakter risiko dan imbal hasil pada deposito, sukuk/obligasi, reksa dana, emas, dan saham.",
-        points: [
-          "Kriteria efek syariah (DES & ISSI): batasan rasio utang berbasis bunga",
-          "Perbedaan akad Mudharabah, Musyarakah, dan Wakalah dalam investasi",
-          "Menyesuaikan instrumen dengan profil risiko dan tujuan waktu"
-        ]
-      },
-      {
-        id: "mod4",
-        tag: "Modul 4 • Analisis Fundamental",
-        title: "Membaca Laporan Keuangan dari Nol",
-        summary: "Teknik membedah kesehatan bisnis perusahaan melalui tiga laporan utama tanpa terjebak rumor pasar (anti-FOMO).",
-        points: [
-          "Neraca (Balance Sheet): mengecek rasio utang (DER) dan likuiditas",
-          "Laporan Laba Rugi: melihat konsistensi margin keuntungan (NPM & ROE)",
-          "Laporan Arus Kas: memastikan laba bersih benar-benar menjadi uang tunai"
-        ]
-      },
-      {
-        id: "mod5",
-        tag: "Modul 5 • Valuasi & Portofolio",
-        title: "Menghitung Harga Wajar & Manajemen Risiko",
-        summary: "Menentukan kapan sebuah aset tergolong murah (undervalued) dan cara menyusun alokasi portofolio jangka panjang.",
-        points: [
-          "Menggunakan rasio PER, PBV, dan Dividend Yield secara kontekstual",
-          "Konsep Margin of Safety (batas aman pembelian)",
-          "Strategi diversifikasi dan evaluasi berkala (rebalancing)"
-        ]
-      }
-    ];
-
-    let completed = JSON.parse(localStorage.getItem("mizan_progress") || "[]");
-
-    function render() {
-      const list = document.getElementById("curriculum-list");
-      list.innerHTML = "";
-
-      modules.forEach((mod) => {
-        const isDone = completed.includes(mod.id);
-        const card = document.createElement("div");
-        card.className = "module-card";
-        card.innerHTML = `
-          <div class="module-header" onclick="toggleModule('${mod.id}')">
-            <div>
-              <span class="module-badge">${mod.tag}</span>
-              <div class="module-title">${mod.title}</div>
-            </div>
-            <span>${isDone ? "✅" : "▼"}</span>
-          </div>
-          <div class="module-body" id="body-${mod.id}">
-            <p>${mod.summary}</p>
-            <ul>
-              ${mod.points.map(p => `<li>${p}</li>`).join("")}
-            </ul>
-            <button class="btn-done ${isDone ? "completed" : ""}" onclick="toggleDone('${mod.id}')">
-              ${isDone ? "Selesai Dipelajari ✓" : "Tandai Selesai"}
-            </button>
-          </div>
-        `;
-        list.appendChild(card);
-      });
-
-      const pct = Math.round((completed.length / modules.length) * 100);
-      document.getElementById("progress-text").textContent = `${pct}% (${completed.length}/${modules.length} Modul)`;
-      document.getElementById("progress-fill").style.width = `${pct}%`;
-    }
-
-    function toggleModule(id) {
-      const body = document.getElementById(`body-${id}`);
-      body.classList.toggle("open");
-    }
-
-    function toggleDone(id) {
-      if (completed.includes(id)) {
-        completed = completed.filter(item => item !== id);
-      } else {
-        completed.push(id);
-      }
-      localStorage.setItem("mizan_progress", JSON.stringify(completed));
-      render();
-      document.getElementById(`body-${id}`).classList.add("open");
-    }
-
-    render();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
