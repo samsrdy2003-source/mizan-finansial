@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mizan Finansial — Kurikulum & Lab Analisis Keuangan</title>
+  <title>Mizan Finansial — Kurikulum & Lab Analisis</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,54 +11,46 @@
     <h1>Mizan Finansial</h1>
     <p>Kurikulum Terbuka, Lab Analisis Saham &amp; Simulator Keuangan</p>
   </header>
-
   <nav class="nav-tabs">
     <button class="nav-btn active" onclick="switchTab('kurikulum', this)">📚 Kurikulum</button>
     <button class="nav-btn" onclick="switchTab('lab', this)">🔬 Lab Saham</button>
     <button class="nav-btn" onclick="switchTab('simulasi', this)">📈 Simulator</button>
     <button class="nav-btn" onclick="switchTab('kamus', this)">📖 Kamus</button>
   </nav>
-
   <main class="container">
     <section id="tab-kurikulum" class="tab-panel active">
       <div class="card">
-        <div class="progress-header">
-          <span>Progres Penguasaan Materi</span>
-          <span id="progress-text">0% (0/5 Modul)</span>
-        </div>
+        <div class="progress-header"><span>Progres Belajar</span><span id="progress-text">0%</span></div>
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
       <div id="curriculum-list"></div>
     </section>
-
     <section id="tab-lab" class="tab-panel">
       <div class="card">
-        <h2>Lab Bedah Fundamental &amp; Cek Syariah</h2>
-        <p class="desc">Masukkan angka laporan keuangan emiten untuk mengecek valuasi harga wajar, profitabilitas, dan batas utang syariah (maks. 45%).</p>
+        <h2>Lab Fundamental &amp; Cek Syariah</h2>
+        <p class="desc">Cek valuasi harga wajar &amp; rasio utang syariah (maks. 45%).</p>
         <div id="lab-form-area"></div>
         <div class="result-box" id="lab-result"></div>
       </div>
     </section>
-
     <section id="tab-simulasi" class="tab-panel">
       <div class="card">
-        <h2>Simulator Dana Darurat &amp; Pertumbuhan Aset</h2>
-        <p class="desc">Hitung batas aman dana darurat serta proyeksi investasi rutin (DCA) setelah dikurangi dampak inflasi tahunan.</p>
+        <h2>Simulator Dana Darurat &amp; Aset</h2>
+        <p class="desc">Hitung dana darurat ideal &amp; proyeksi DCA setelah inflasi.</p>
         <div id="sim-form-area"></div>
         <div class="result-box" id="sim-result"></div>
       </div>
     </section>
-
     <section id="tab-kamus" class="tab-panel">
       <div class="card">
-        <h2>Kamus Cerdas Finansial &amp; Pasar Modal</h2>
-        <p class="desc">Cari istilah saham, makroekonomi, atau akad syariah secara cepat.</p>
+        <h2>Kamus Cerdas Finansial</h2>
         <div id="dict-search-area"></div>
         <div id="dict-list"></div>
       </div>
     </section>
   </main>
-
+  <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="tools.js"></script>
 </body>
 </html>
