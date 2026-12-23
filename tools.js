@@ -1,3 +1,94 @@
+const MARKET_CACHE_KEY = 'mizan_market_cache_v1';
+const MARKET_TTL_MS = 1000 * 60 * 30; // 30 menit
+
+const MARKET_FALLBACK = {
+  updatedAt: null,
+  source: 'Baseline Simulasi',
+  items: [
+    { label: 'USD/IDR', value: 'Referensi Manual' },
+    { label: 'USD/EUR', value: 'Referensi Manual' },
+    { label: 'BTC/USD', value: 'Referensi Manual' },
+    { label: 'Inflasi Simulasi', value: '3.5%/thn' }
+  ]
+};
+
+function renderMarketBar(payload, isStale) {
+  const tickersEl = document.getElementById('market-tickers');
+  const statusEl = document.getElementById('market-status');
+  const updatedEl = document.getElementById('market-updated');
+  if (!tickersEl || !statusEl || !updatedEl) return;
+
+  tickersEl.innerHTML = '';
+  payload.items.forEach(item => {
+    tickersEl.appendChild(el('div', { className: 'ticker-chip' }, [
+      el('strong', { textContent: item.label + ': ' }),
+      el('span', { textContent: item.value })
+    ]));
+  });
+
+  statusEl.textContent = isStale ? 'Cache / Fallback' : payload.source;
+  statusEl.className = 'market-pill' + (isStale ? ' stale' : '');
+  updatedEl.textContent = payload.updatedAt
+    ? 'Update: ' + new Date(payload.updatedAt).toLocaleString('id-ID')
+    : 'Belum ada feed live';
+}
+
+async function initMarketBar() {
+  let cached = null;
+  try {
+    cached = JSON.parse(localStorage.getItem(MARKET_CACHE_KEY) || 'null');
+  } catch {
+    cached = null;
+  }
+
+  if (cached && Date.now() - cached.savedAt < MARKET_TTL_MS) {
+    renderMarketBar(cached.data, false);
+    return;
+  }
+
+  if (cached) {
+    renderMarketBar(cached.data, true);
+  } else {
+    renderMarketBar(MARKET_FALLBACK, true);
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+
+    const [fxRes, btcRes] = await Promise.all([
+      fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR,EUR', { signal: controller.signal }),
+      fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd', { signal: controller.signal })
+    ]);
+    clearTimeout(timer);
+
+    if (!fxRes.ok || !btcRes.ok) throw new Error('Feed tidak tersedia');
+
+    const fx = await fxRes.json();
+    const btc = await btcRes.json();
+
+    const data = {
+      updatedAt: Date.now(),
+      source: 'Feed Publik (Cached 30m)',
+      items: [
+        { label: 'USD/IDR', value: 'Rp ' + Math.round(fx.rates.IDR).toLocaleString('id-ID') },
+        { label: 'USD/EUR', value: Number(fx.rates.EUR).toFixed(3) },
+        { label: 'BTC/USD', value: '$' + Math.round(btc.bitcoin.usd).toLocaleString('id-ID') },
+        { label: 'Inflasi Simulasi', value: '3.5%/thn' }
+      ]
+    };
+
+    try {
+      localStorage.setItem(MARKET_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
+    } catch {
+      // Abaikan jika storage penuh
+    }
+    renderMarketBar(data, false);
+  } catch {
+    if (!cached) renderMarketBar(MARKET_FALLBACK, true);
+  }
+}
+
 function initTools() {
   const simArea = document.getElementById('sim-form-area');
   const selWrap = el('div', { className: 'form-group' }, [el('label', { textContent: 'Status Tanggungan' })]);
@@ -69,3 +160,4 @@ initLab();
 initTools();
 renderKurikulum();
 renderDict();
+initMarketBar();
