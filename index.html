@@ -7,52 +7,186 @@
   <meta name="description" content="Open finance curriculum, fundamental equity lab, Shariah screening benchmark, emergency & DCA simulator, and multilingual financial glossary across IDR, USD, and SAR." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://samsrdy2003-source.github.io/mizan-finansial/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .site-header {
-      background: var(--primary, #0f766e);
-      color: #fff;
-      padding: 18px 16px 12px;
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #064e3b;
+      --primary-light: #14b8a6;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(6, 78, 59, 0.12);
     }
-    .header-inner {
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HERO HEADER */
+    .hero-header {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #0d9488 100%);
+      color: #fff;
+      padding: 20px 16px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-header::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-inner {
       max-width: 980px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .top-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     .brand-title {
       margin: 0;
-      font-size: 1.45rem;
-      line-height: 1.2;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
     .brand-sub {
-      margin: 4px 0 0;
-      font-size: 0.92rem;
-      opacity: 0.92;
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.9;
+      font-weight: 500;
     }
+
     .lang-switch {
       display: inline-flex;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.2);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .lang-btn {
       border: 0;
       background: transparent;
-      color: #fff;
-      padding: 6px 11px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.82rem;
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
     .lang-btn.active {
       background: #fff;
-      color: var(--primary, #0f766e);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero-headline {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      opacity: 0.92;
+      max-width: 620px;
+    }
+
+    /* BENEFIT STRIP */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      backdrop-filter: blur(6px);
+    }
+    .benefit-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .benefit-sub {
+      font-size: 0.73rem;
+      opacity: 0.86;
+    }
+
+    /* STICKY NAV TABS */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
     .nav-bar {
       max-width: 980px;
@@ -60,54 +194,69 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 0 16px;
-      background: #fff;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 16px;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar {
+      display: none;
     }
     .nav-btn {
-      border: 0;
+      border: 1px solid transparent;
       background: transparent;
-      padding: 12px 14px;
-      font-weight: 600;
-      color: #475569;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--muted);
       cursor: pointer;
       white-space: nowrap;
-      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      background: #f1f5f9;
+      color: var(--text);
     }
     .nav-btn.active {
-      color: var(--primary, #0f766e);
-      border-bottom-color: var(--primary, #0f766e);
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      border-color: #99f6e4;
     }
+
+    /* MAIN CONTAINER */
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px 16px 32px;
     }
+
+    /* MARKET BAR */
     .market-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 16px;
     }
     .market-meta {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      font-size: 0.8rem;
-      color: #475569;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
     .market-pill {
       background: #ccfbf1;
-      color: #0f766e;
-      padding: 3px 8px;
+      color: var(--primary-dark);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.73rem;
     }
     .market-pill.stale {
       background: #fef3c7;
@@ -117,40 +266,59 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      flex: 1 1 260px;
+      flex: 1 1 280px;
       padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
+      mask-image: linear-gradient(to right, black 90%, transparent 100%);
+    }
+    .market-tickers::-webkit-scrollbar {
+      display: none;
     }
     .ticker-chip {
       flex: 0 0 auto;
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.82rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
       white-space: nowrap;
     }
+
+    /* TAB PANELS & CARDS */
     .tab-panel {
       display: none;
     }
     .tab-panel.active {
       display: block;
+      animation: fadeUp 0.25s ease;
     }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .progress-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
     .progress-head {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
     }
     .progress-track {
-      height: 10px;
+      height: 11px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -158,44 +326,91 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--primary, #0f766e);
-      transition: width 0.25s ease;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
     }
+
+    /* FOOTER */
     .site-footer {
       max-width: 980px;
-      margin: 28px auto 24px;
-      padding: 16px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.85rem;
-      color: #475569;
+      margin: 0 auto 28px;
+      padding: 18px 16px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
+    }
+    .site-footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div>
-        <h1 class="brand-title" data-i18n="title">Mizan Finansial</h1>
-        <p class="brand-sub" data-i18n="subtitle">Portal Edukasi, Analisis &amp; Simulasi Keuangan</p>
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="top-bar">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/>
+              <path d="M5 7h14"/>
+              <path d="M5 7l-2 7h4l-2-7z"/>
+              <path d="M19 7l-2 7h4l-2-7z"/>
+              <path d="M8 21h8"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title" data-i18n="title">Mizan Finansial</h1>
+            <p class="brand-sub" data-i18n="subtitle">Portal Edukasi, Analisis &amp; Simulasi Keuangan Global</p>
+          </div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="id" onclick="switchLang('id', 'IDR', this)">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="switchLang('en', 'USD', this)">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar" onclick="switchLang('ar', 'SAR', this)">AR</button>
+        </div>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="id" onclick="switchLang('id', 'IDR', this)">ID</button>
-        <button type="button" class="lang-btn" data-lang="en" onclick="switchLang('en', 'USD', this)">EN</button>
-        <button type="button" class="lang-btn" data-lang="ar" onclick="switchLang('ar', 'SAR', this)">AR</button>
+
+      <div class="hero-badge" data-i18n="heroBadge">Gratis • Tanpa Daftar • Multi-Bahasa (ID / EN / AR)</div>
+      <h2 class="hero-headline" data-i18n="heroHeadline">Kelola Keuangan, Uji Valuasi Saham &amp; Rencanakan Aset Lebih Terarah</h2>
+      <p class="hero-desc" data-i18n="heroDesc">Satu portal interaktif untuk belajar arus kas, filter syariah, nilai wajar Graham, dan simulasi dana darurat dengan dukungan IDR, USD, serta SAR.</p>
+
+      <div class="benefit-grid">
+        <div class="benefit-card">
+          <div class="benefit-title" data-i18n="ben1Title">📚 Kurikulum Global</div>
+          <div class="benefit-sub" data-i18n="ben1Sub">6 modul terarah &amp; progres otomatis</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-title" data-i18n="ben2Title">📊 Lab Saham &amp; Syariah</div>
+          <div class="benefit-sub" data-i18n="ben2Sub">Screening rasio &amp; nilai wajar Graham</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-title" data-i18n="ben3Title">⏳ Simulator Keuangan</div>
+          <div class="benefit-sub" data-i18n="ben3Sub">Dana darurat, proyeksi &amp; inflasi</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-title" data-i18n="ben4Title">📖 Kamus Istilah</div>
+          <div class="benefit-sub" data-i18n="ben4Sub">Glosarium ID, EN, dan AR siap cari</div>
+        </div>
       </div>
     </div>
   </header>
 
-  <nav class="nav-bar" aria-label="Main navigation">
-    <button type="button" class="nav-btn active" data-i18n="tabCurr" onclick="switchTab('curriculum', this)">Kurikulum</button>
-    <button type="button" class="nav-btn" data-i18n="tabLab" onclick="switchTab('lab', this)">Lab Saham</button>
-    <button type="button" class="nav-btn" data-i18n="tabSim" onclick="switchTab('simulator', this)">Simulator</button>
-    <button type="button" class="nav-btn" data-i18n="tabDict" onclick="switchTab('dictionary', this)">Kamus</button>
-  </nav>
+  <div class="nav-wrap">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <button type="button" class="nav-btn active" data-i18n="tabCurr" onclick="switchTab('curriculum', this)">📚 Kurikulum</button>
+      <button type="button" class="nav-btn" data-i18n="tabLab" onclick="switchTab('lab', this)">📊 Lab Saham</button>
+      <button type="button" class="nav-btn" data-i18n="tabSim" onclick="switchTab('simulator', this)">⏳ Simulator</button>
+      <button type="button" class="nav-btn" data-i18n="tabDict" onclick="switchTab('dictionary', this)">📖 Kamus</button>
+    </nav>
+  </div>
 
   <main class="container">
     <section class="market-bar" aria-label="Market snapshot">
@@ -250,11 +465,22 @@
       id: {
         pageTitle: 'Mizan Finansial — Edukasi, Analisis & Simulasi Keuangan Global',
         title: 'Mizan Finansial',
-        subtitle: 'Portal Edukasi, Analisis & Simulasi Keuangan',
-        tabCurr: 'Kurikulum',
-        tabLab: 'Lab Saham',
-        tabSim: 'Simulator',
-        tabDict: 'Kamus',
+        subtitle: 'Portal Edukasi, Analisis & Simulasi Keuangan Global',
+        heroBadge: 'Gratis • Tanpa Daftar • Multi-Bahasa (ID / EN / AR)',
+        heroHeadline: 'Kelola Keuangan, Uji Valuasi Saham & Rencanakan Aset Lebih Terarah',
+        heroDesc: 'Satu portal interaktif untuk belajar arus kas, filter syariah, nilai wajar Graham, dan simulasi dana darurat dengan dukungan IDR, USD, serta SAR.',
+        ben1Title: '📚 Kurikulum Global',
+        ben1Sub: '6 modul terarah & progres otomatis',
+        ben2Title: '📊 Lab Saham & Syariah',
+        ben2Sub: 'Screening rasio & nilai wajar Graham',
+        ben3Title: '⏳ Simulator Keuangan',
+        ben3Sub: 'Dana darurat, proyeksi & inflasi',
+        ben4Title: '📖 Kamus Istilah',
+        ben4Sub: 'Glosarium ID, EN, dan AR siap cari',
+        tabCurr: '📚 Kurikulum',
+        tabLab: '📊 Lab Saham',
+        tabSim: '⏳ Simulator',
+        tabDict: '📖 Kamus',
         progressLbl: 'Progres Belajar',
         disclaimer: 'Edukasi & simulasi finansial — bukan saran investasi berlisensi.'
       },
@@ -262,10 +488,21 @@
         pageTitle: 'Mizan Finansial — Global Finance Education, Equity Lab & Simulator',
         title: 'Mizan Finansial',
         subtitle: 'Global Finance Education, Fundamental Lab & Simulator',
-        tabCurr: 'Curriculum',
-        tabLab: 'Equity Lab',
-        tabSim: 'Simulator',
-        tabDict: 'Glossary',
+        heroBadge: 'Free • No Sign-Up • Multilingual (ID / EN / AR)',
+        heroHeadline: 'Master Cash Flow, Test Equity Valuation & Plan Assets Clearly',
+        heroDesc: 'One interactive portal to learn global finance, Shariah screening, Graham fair value, and emergency fund simulations across IDR, USD, and SAR.',
+        ben1Title: '📚 Global Curriculum',
+        ben1Sub: '6 guided modules & saved progress',
+        ben2Title: '📊 Equity & Shariah Lab',
+        ben2Sub: 'Ratio screening & Graham fair value',
+        ben3Title: '⏳ Finance Simulator',
+        ben3Sub: 'Emergency fund, DCA & inflation',
+        ben4Title: '📖 Financial Glossary',
+        ben4Sub: 'Searchable ID, EN & AR terms',
+        tabCurr: '📚 Curriculum',
+        tabLab: '📊 Equity Lab',
+        tabSim: '⏳ Simulator',
+        tabDict: '📖 Glossary',
         progressLbl: 'Learning Progress',
         disclaimer: 'Financial education & simulation — not licensed investment advice.'
       },
@@ -273,10 +510,21 @@
         pageTitle: 'ميزان فاينانشال — بوابة التعليم والتحليل ومحاكاة التمويل العالمي',
         title: 'ميزان فاينانشال',
         subtitle: 'بوابة التعليم والتحليل ومحاكاة التمويل العالمي',
-        tabCurr: 'المنهج',
-        tabLab: 'مختبر الأسهم',
-        tabSim: 'المحاكي',
-        tabDict: 'القاموس',
+        heroBadge: 'مجاني • بدون تسجيل • متعدد اللغات (ID / EN / AR)',
+        heroHeadline: 'أدِر أموالك، واختبر تقييم الأسهم، وخطط لأصولك بوضوح',
+        heroDesc: 'منصة تفاعلية واحدة لتعلم التدفقات النقدية، وفحص الأسهم الشرعي، والقيمة العادلة لغراهام، ومحاكاة صندوق الطوارئ بالروبية والدولار والريال.',
+        ben1Title: '📚 منهج عالمي',
+        ben1Sub: '6 وحدات تعليمية وحفظ تلقائي للتقدم',
+        ben2Title: '📊 مختبر الأسهم والشريعة',
+        ben2Sub: 'فحص النسب المالية والقيمة العادلة',
+        ben3Title: '⏳ محاكي التمويل',
+        ben3Sub: 'صندوق الطوارئ والتراكم والتضخم',
+        ben4Title: '📖 قاموس المصطلحات',
+        ben4Sub: 'مصطلحات مالية قابلة للبحث (ID/EN/AR)',
+        tabCurr: '📚 المنهج',
+        tabLab: '📊 مختبر الأسهم',
+        tabSim: '⏳ المحاكي',
+        tabDict: '📖 القاموس',
         progressLbl: 'تقدم التعلم',
         disclaimer: 'محتوى تعليمي ومحاكاة مالية — وليس توصية استثمارية مرخصة.'
       }
