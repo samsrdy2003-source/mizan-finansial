@@ -22,6 +22,14 @@ header p { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
 .nav-tabs { display: flex; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; overflow-x: auto; }
 .nav-btn { flex: 1; min-width: 88px; padding: 12px 8px; border: none; background: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
 .nav-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #f0fdfa; }
+.market-bar { background: #ecfeff; border-bottom: 1px solid var(--border); padding: 8px 16px; }
+.market-bar-inner { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
+.market-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--muted); gap: 8px; }
+.market-pill { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+.market-pill.stale { background: var(--warn-bg); color: var(--warn); }
+.market-tickers { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.ticker-chip { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 0.8rem; white-space: nowrap; }
+.ticker-chip strong { color: var(--primary-dark); }
 .container { max-width: 760px; margin: 0 auto; padding: 16px; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
