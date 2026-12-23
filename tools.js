@@ -161,3 +161,56 @@ initTools();
 renderKurikulum();
 renderDict();
 initMarketBar();
+(() => {
+  const initSponsorSlot = () => {
+    const slot = document.getElementById('sponsor-slot');
+    const link = document.getElementById('sponsor-link');
+    if (!slot || !link) return;
+
+    const KEY = 'mizan_sponsor_shown_at';
+    const COOLDOWN_MS = 24 * 60 * 60 * 1000;
+    const now = Date.now();
+    const lastShown = Number(localStorage.getItem(KEY) || 0);
+
+    const ALLOWED_HOSTS = ['samsrdy2003-source.github.io'];
+    const BLOCKED_PATTERNS = [
+      /slot|casino|judi|togel|poker|bet|spin|zeus/i,
+      /xxx|porn|sex|dewasa|bokep/i,
+      /pinjol|cuan\s*instan|wd\s*pasti|signal\s*vip/i
+    ];
+
+    let parsed;
+    try {
+      parsed = new URL(link.href);
+    } catch {
+      slot.hidden = true;
+      return;
+    }
+
+    const combinedText = `${parsed.hostname} ${parsed.pathname} ${link.textContent || ''}`;
+    const isSafe =
+      parsed.protocol === 'https:' &&
+      ALLOWED_HOSTS.includes(parsed.hostname) &&
+      !BLOCKED_PATTERNS.some((rx) => rx.test(combinedText));
+
+    if (!isSafe) {
+      slot.hidden = true;
+      return;
+    }
+
+    link.setAttribute('rel', 'sponsored noopener noreferrer');
+
+    if (!lastShown || now - lastShown > COOLDOWN_MS) {
+      localStorage.setItem(KEY, String(now));
+      slot.hidden = false;
+    } else {
+      slot.hidden = true;
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSponsorSlot, { once: true });
+  } else {
+    initSponsorSlot();
+  }
+})();
