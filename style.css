@@ -74,3 +74,32 @@ header p { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
 .dict-term { font-weight: 700; color: var(--primary-dark); font-size: 0.95rem; }
 .dict-cat { font-size: 0.72rem; background: #e2e8f0; padding: 2px 6px; border-radius: 4px; margin-left: 6px; color: #334155; }
 .dict-def { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.site-footer {
+  max-width: 960px;
+  margin: 32px auto 24px;
+  padding: 16px;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sponsor-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.08);
+  font-size: 0.8rem;
+}
+
+.sponsor-label {
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+}
