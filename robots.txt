@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samsrdy2003-source.github.io/mizan-finansial/sitemap.xml
