@@ -1,82 +1,319 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mizan Finansial — Portal Edukasi, Analisis &amp; Simulasi Keuangan</title>
-  <meta name="description" content="Portal edukasi, analisis fundamental, dan simulasi keuangan untuk pembelajaran konvensional maupun syariah.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://samsrdy2003-source.github.io/mizan-finansial/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://samsrdy2003-source.github.io/mizan-finansial/">
-  <meta property="og:title" content="Mizan Finansial — Portal Edukasi, Analisis &amp; Simulasi Keuangan">
-  <meta property="og:description" content="Portal edukasi, analisis fundamental, dan simulasi keuangan untuk pembelajaran konvensional maupun syariah.">
-  <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">Mizan Finansial — Global Finance Education, Equity Lab & Simulator</title>
+  <meta name="description" content="Open finance curriculum, fundamental equity lab, Shariah screening benchmark, emergency & DCA simulator, and multilingual financial glossary across IDR, USD, and SAR." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://samsrdy2003-source.github.io/mizan-finansial/" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .site-header {
+      background: var(--primary, #0f766e);
+      color: #fff;
+      padding: 18px 16px 12px;
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary, #0f766e);
+    }
+    .nav-bar {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 0 16px;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      padding: 12px 14px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+    .nav-btn.active {
+      color: var(--primary, #0f766e);
+      border-bottom-color: var(--primary, #0f766e);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .market-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+    .market-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+    .market-pill {
+      background: #ccfbf1;
+      color: #0f766e;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .market-pill.stale {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .market-tickers {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      flex: 1 1 260px;
+      padding-bottom: 2px;
+    }
+    .ticker-chip {
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .progress-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary, #0f766e);
+      transition: width 0.25s ease;
+    }
+    .site-footer {
+      max-width: 980px;
+      margin: 28px auto 24px;
+      padding: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.85rem;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Mizan Finansial</h1>
-    <p>Portal Edukasi, Analisis &amp; Simulasi Keuangan</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title" data-i18n="title">Mizan Finansial</h1>
+        <p class="brand-sub" data-i18n="subtitle">Portal Edukasi, Analisis &amp; Simulasi Keuangan</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="id" onclick="switchLang('id', 'IDR', this)">ID</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="switchLang('en', 'USD', this)">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar" onclick="switchLang('ar', 'SAR', this)">AR</button>
+      </div>
+    </div>
   </header>
-  <nav class="nav-tabs">
-    <button class="nav-btn active" onclick="switchTab('kurikulum', this)">📚 Kurikulum</button>
-    <button class="nav-btn" onclick="switchTab('lab', this)">🔬 Lab Saham</button>
-    <button class="nav-btn" onclick="switchTab('simulasi', this)">📈 Simulator</button>
-    <button class="nav-btn" onclick="switchTab('kamus', this)">📖 Kamus</button>
+
+  <nav class="nav-bar" aria-label="Main navigation">
+    <button type="button" class="nav-btn active" data-i18n="tabCurr" onclick="switchTab('curriculum', this)">Kurikulum</button>
+    <button type="button" class="nav-btn" data-i18n="tabLab" onclick="switchTab('lab', this)">Lab Saham</button>
+    <button type="button" class="nav-btn" data-i18n="tabSim" onclick="switchTab('simulator', this)">Simulator</button>
+    <button type="button" class="nav-btn" data-i18n="tabDict" onclick="switchTab('dictionary', this)">Kamus</button>
   </nav>
-  <section class="market-bar" aria-label="Ringkasan Pasar Global">
-    <div class="market-bar-inner">
+
+  <main class="container">
+    <section class="market-bar" aria-label="Market snapshot">
       <div class="market-meta">
-        <span id="market-status" class="market-pill">Mode Snapshot</span>
-        <span id="market-updated">Belum tersinkron</span>
+        <span id="market-status" class="market-pill stale">Cache / Fallback</span>
+        <span id="market-updated">Belum ada feed live</span>
       </div>
       <div id="market-tickers" class="market-tickers"></div>
-    </div>
-  </section>
-  <main class="container">
-    <section id="tab-kurikulum" class="tab-panel active">
-      <div class="card">
-        <div class="progress-header"><span>Progres Belajar</span><span id="progress-text">0%</span></div>
-        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+
+    <section id="tab-curriculum" class="tab-panel active">
+      <div class="progress-card">
+        <div class="progress-head">
+          <span data-i18n="progressLbl">Progres Belajar</span>
+          <span id="progress-text">0% (0/6 Modul)</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
       </div>
       <div id="curriculum-list"></div>
     </section>
+
     <section id="tab-lab" class="tab-panel">
-      <div class="card">
-        <h2>Lab Fundamental &amp; Cek Syariah</h2>
-        <p class="desc">Cek valuasi harga wajar &amp; rasio utang syariah (maks. 45%).</p>
-        <div id="lab-form-area"></div>
-        <div class="result-box" id="lab-result"></div>
-      </div>
+      <div id="lab-form-area"></div>
+      <div id="lab-result" style="display:none;margin-top:14px;"></div>
     </section>
-    <section id="tab-simulasi" class="tab-panel">
-      <div class="card">
-        <h2>Simulator Dana Darurat &amp; Aset</h2>
-        <p class="desc">Hitung dana darurat ideal &amp; proyeksi DCA setelah inflasi.</p>
-        <div id="sim-form-area"></div>
-        <div class="result-box" id="sim-result"></div>
-      </div>
+
+    <section id="tab-simulator" class="tab-panel">
+      <div id="sim-form-area"></div>
+      <div id="sim-result" style="display:none;margin-top:14px;"></div>
     </section>
-    <section id="tab-kamus" class="tab-panel">
-      <div class="card">
-        <h2>Kamus Cerdas Finansial</h2>
-        <div id="dict-search-area"></div>
-        <div id="dict-list"></div>
-      </div>
+
+    <section id="tab-dictionary" class="tab-panel">
+      <div id="dict-search-area"></div>
+      <div id="dict-list"></div>
     </section>
   </main>
-  <footer class="site-footer" aria-label="Sponsor dan catatan">
-    <p class="disclaimer">Simulasi dan screening syariah bersifat edukatif, bukan rekomendasi transaksi.</p>
-    <div id="sponsor-slot" class="sponsor-slot" hidden>
-      <span class="sponsor-label">Partner Edukasi</span>
-      <a id="sponsor-link" href="https://samsrdy2003-source.github.io/mizan-finansial/" rel="sponsored noopener noreferrer" target="_blank">
-        Panduan &amp; Modul Mizan Finansial
-      </a>
-    </div>
+
+  <footer class="site-footer">
+    <span data-i18n="disclaimer">Edukasi &amp; simulasi finansial — bukan saran investasi berlisensi.</span>
+    <span id="sponsor-slot" hidden>
+      <a id="sponsor-link" href="https://samsrdy2003-source.github.io/mizan-finansial/">Mizan Finansial</a>
+    </span>
   </footer>
+
   <script src="data.js"></script>
   <script src="app.js"></script>
   <script src="tools.js"></script>
+  <script>
+    const INDEX_I18N = {
+      id: {
+        pageTitle: 'Mizan Finansial — Edukasi, Analisis & Simulasi Keuangan Global',
+        title: 'Mizan Finansial',
+        subtitle: 'Portal Edukasi, Analisis & Simulasi Keuangan',
+        tabCurr: 'Kurikulum',
+        tabLab: 'Lab Saham',
+        tabSim: 'Simulator',
+        tabDict: 'Kamus',
+        progressLbl: 'Progres Belajar',
+        disclaimer: 'Edukasi & simulasi finansial — bukan saran investasi berlisensi.'
+      },
+      en: {
+        pageTitle: 'Mizan Finansial — Global Finance Education, Equity Lab & Simulator',
+        title: 'Mizan Finansial',
+        subtitle: 'Global Finance Education, Fundamental Lab & Simulator',
+        tabCurr: 'Curriculum',
+        tabLab: 'Equity Lab',
+        tabSim: 'Simulator',
+        tabDict: 'Glossary',
+        progressLbl: 'Learning Progress',
+        disclaimer: 'Financial education & simulation — not licensed investment advice.'
+      },
+      ar: {
+        pageTitle: 'ميزان فاينانشال — بوابة التعليم والتحليل ومحاكاة التمويل العالمي',
+        title: 'ميزان فاينانشال',
+        subtitle: 'بوابة التعليم والتحليل ومحاكاة التمويل العالمي',
+        tabCurr: 'المنهج',
+        tabLab: 'مختبر الأسهم',
+        tabSim: 'المحاكي',
+        tabDict: 'القاموس',
+        progressLbl: 'تقدم التعلم',
+        disclaimer: 'محتوى تعليمي ومحاكاة مالية — وليس توصية استثمارية مرخصة.'
+      }
+    };
+
+    function syncIndexLocale() {
+      const lang = (window.MIZAN_LOCALE && window.MIZAN_LOCALE.lang) || 'id';
+      const t = INDEX_I18N[lang] || INDEX_I18N.id;
+      document.title = t.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(node => {
+        const key = node.getAttribute('data-i18n');
+        if (t[key]) node.textContent = t[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+
+    function switchLang(lang, currency, btn) {
+      if (typeof window.setMizanLocale === 'function') {
+        window.setMizanLocale(lang, currency);
+      } else {
+        window.MIZAN_LOCALE = { lang, currency };
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        window.dispatchEvent(new CustomEvent('mizan:locale-change', { detail: window.MIZAN_LOCALE }));
+      }
+      syncIndexLocale();
+      if (btn) {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    window.addEventListener('mizan:locale-change', syncIndexLocale);
+    document.addEventListener('DOMContentLoaded', syncIndexLocale);
+    syncIndexLocale();
+  </script>
 </body>
 </html>
