@@ -17,6 +17,15 @@
     <button class="nav-btn" onclick="switchTab('simulasi', this)">📈 Simulator</button>
     <button class="nav-btn" onclick="switchTab('kamus', this)">📖 Kamus</button>
   </nav>
+  <section class="market-bar" aria-label="Ringkasan Pasar Global">
+    <div class="market-bar-inner">
+      <div class="market-meta">
+        <span id="market-status" class="market-pill">Mode Snapshot</span>
+        <span id="market-updated">Belum tersinkron</span>
+      </div>
+      <div id="market-tickers" class="market-tickers"></div>
+    </div>
+  </section>
   <main class="container">
     <section id="tab-kurikulum" class="tab-panel active">
       <div class="card">
